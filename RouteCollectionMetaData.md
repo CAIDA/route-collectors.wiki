@@ -1,6 +1,6 @@
 # Route Collection MetaData
 
-This page describes what meta-data to collect for route collector projects. The purpose of the meta-data is to make it easier to find and use appropriate data for a given use-case.
+This page describes what meta-data to collect for route collector projects. The purpose of the meta-data is to make it easier to find and use appropriate data for a given use-case, as well as providing context in case of interesting signals in the data we collect.
 
 As a first step we'll try collecting the data about a route collector project, it's route collectors, and it's peers at a single point in time. This serves real-time, or near-realtime use cases. We'll look at attributes that don't change very often, so delivery mechanisms like version controlled files, could be used to track changes, as well as provide some historic data, going forward.
 
@@ -36,6 +36,7 @@ Meta-data that we intend to capture initially:
 * geographic location of the peer. Especially important for multihop route collectors, but also for large IX-fabrics (NL-IX) or route collectors at multiple IX fabrics in multiple locations ( RRC21 in Paris and Marseille ).
    * specific key: "geographic_location"
    * specific values: providing this at city-level granularity, with strings that are unambiguous and easy on the casual user, but geolocatable if one would want to ( cityname,country-2letter iso code , or cityname, state, country-2letter iso code ).
+Example use case: If one or more peers show an interesting signal, this attribute would provide information on where this signal came from geographically.
 
 * feed type. This one is very useful and requested often. But also hard to both get right and keep simple. It's useful to at least disambiguate between people wanting to send the full Internet BGP table. So here is a couple of suggestions:
    * specific key: "feed_type"
