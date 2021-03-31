@@ -2,7 +2,7 @@
 
 This page describes what meta-data to collect for route collector projects. The purpose of the meta-data is to make it easier to find and use appropriate data for a given use-case, as well as providing context in case of interesting signals in the data we collect.
 
-As a first step we'll try collecting the data about a route collector project, it's route collectors, and it's peers at a single point in time. This serves real-time, or near-realtime use cases. We'll look at attributes that don't change very often, so delivery mechanisms like version controlled files, could be used to track changes, as well as provide some historic data, going forward.
+As a first step we'll try collecting the data about a route collector project, its route collectors, and its peers at a single point in time. This serves real-time, or near-realtime use cases. We'll look at attributes that don't change very often, so delivery mechanisms like version controlled files, could be used to track changes, as well as provide some historic data, going forward.
 
 Publishing this data at API end-points, or as file(s) with typical change frequency of once a day.
 
