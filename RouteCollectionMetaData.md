@@ -38,11 +38,12 @@ Meta-data that we intend to capture initially:
    * specific values: providing this at city-level granularity, with strings that are unambiguous and easy on the casual user, but geolocatable if one would want to ( cityname,country-2letter iso code , or cityname, state, country-2letter iso code ).
 Example use case: If one or more peers show an interesting signal, this attribute would provide information on where this signal came from geographically.
 
-* feed type. This one is very useful and requested often. But also hard to both get right and keep simple. It's useful to at least disambiguate between people wanting to send the full Internet BGP table. So here is a couple of suggestions:
+* feed type. This one is very useful and requested often. But also hard to both get right and keep simple. It's useful to at least disambiguate between people wanting to send the full Internet BGP table. Specifically the term 'full table' is ambiguous. I could either be 'all the routes this router has' or 'all of the DFZ' (this can be different for instance if you peer widely, but also set a default to an upstream). So here is a couple of suggestions:
    * specific key: "feed_type"
    * specific values:
-        * 'full_ipv4' : peer intends to send the full default free IPv4 Internet routing table
-        * 'full_ipv6' : peer intends to send the full default free IPv6 Internet routing table
+        * 'full_dfz' : peer intends to send all the BGP best paths, for the entire DFZ
+        * 'all' : all the BGP routes this router has
+        * 'cone' : peer intends to send only it's own routes + customer routes (if there are any)
         * 'route_server': peer sends routing table for a route_server (typically deployed at an IXP)
         * 'other': peer intends to send something else from the above. ( we can put in a 'feed_type_note' field, so peer can explain what is being sent ) 
 
